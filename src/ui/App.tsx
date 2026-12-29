@@ -303,7 +303,7 @@ export function App() {
               {expanded && <ol className="lesson-list path-nodes">{world.number === 0 && <li className="welcome-node"><span className="lesson-node-check"><Check size={14} /></span><span className="lesson-title"><strong>You showed up</strong><small>Your path has started.</small></span><span className="node-done">DONE</span></li>}{world.lessons.map((item) => {
                 const ready = available.get(item.id);
                 const completed = save.completedLessonIds.includes(item.id);
-                return <li className={ready ? 'available-lesson' : ''} key={item.id}>
+                return <li className={ready ? `available-lesson ${completed ? 'lesson-completed' : 'lesson-pending'}` : 'lesson-locked'} key={item.id}>
                   <span className={`lesson-id ${completed ? 'lesson-complete' : ''}`}>{completed ? <Check size={13} /> : item.id}</span>
                   {ready ? <button className="lesson-link" onClick={() => startLesson(item.id)}><span className="lesson-title">{ready.title}</span><span className="lesson-state">{completed ? 'REPLAY' : save.currentLessonId === item.id ? 'RESUME' : 'START'} <span>→</span></span></button> : <><span className="lesson-title">{item.title}</span><span className="coming"><LockKeyhole size={12} /> SOON</span></>}
                 </li>;
